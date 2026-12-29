@@ -1,0 +1,16 @@
+{
+  "platform": "web-desktop",
+  "debug": true,
+  "startScene": "6e12fbc8-461f-4b02-babd-d2db45ce6d62",
+  "outputName": "moss-web-t10",
+  "buildPath": "project://build",
+  "packages": {
+    "web-desktop": {
+      "useWebGPU": false,
+      "resolution": {
+        "designWidth": 960,
+        "designHeight": 640
+      }
+    }
+  }
+}

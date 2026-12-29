@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <script>
+      // 高 DPI 修复：Cocos Creator 3.8 Web 构建在 devicePixelRatio > 1 时（Windows 125%/150%/200% 缩放）
+      // 视图缩放与 UI 命中测试坐标不一致，表现为整屏可点区域全部错位、按钮点不动。
+      // 这里在引擎加载前把 devicePixelRatio 固定为 1，保证输入坐标与渲染坐标一致。
+      (function () {
+        try {
+          if ((window.devicePixelRatio || 1) > 1) {
+            Object.defineProperty(window, 'devicePixelRatio', {
+              configurable: true,
+              get: function () { return 1; },
+            });
+          }
+        } catch (err) {
+          console.warn('[dpr-fix] failed', err);
+        }
+      })();
+    </script>
+
+    <title>Cocos Creator | MossAutobattler</title>
+
+    <meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1,minimal-ui=true"/>
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="mobile-web-app-capable" content="yes"/>
+    <meta name="full-screen" content="yes"/>
+    <meta name="screen-orientation" content="portrait"/>
+    <meta name="x5-fullscreen" content="true"/>
+    <meta name="360-fullscreen" content="true"/>
+
+    <meta name="renderer" content="webkit"/>
+    <meta name="force-rendering" content="webkit"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+
+    <link rel="stylesheet" type="text/css" href="./style.css"/>
+    <link rel="icon" href="favicon.ico"/>
+  </head>
+  <body>
+    <h1 class="header">MossAutobattler</h1>
+
+    <div id="GameDiv" cc_exact_fit_screen="false" style="width: 960px; height: 640px;">
+      <div id="Cocos3dGameContainer">
+        <canvas id="GameCanvas" width="960" height="640" tabindex="99"></canvas>
+      </div>
+    </div>
+    <p class="footer">
+      Created with <a href="https://www.cocos.com/products" title="Cocos Creator">Cocos Creator</a>
+    </p>
+    <!-- Polyfills bundle. -->
+
+<script src="src/polyfills.bundle.js" charset="utf-8"> </script>    
+
+
+<!-- SystemJS support. -->
+<script src="src/system.bundle.js" charset="utf-8"> </script>
+
+<!-- Import map -->
+<script src="src/import-map.json" type="systemjs-importmap" charset="utf-8"> </script>
+
+<script>
+    System.import('./index.js').catch(function(err) { console.error(err); })
+</script>
+    <script>
+      // 预览用：场景加载后隐藏左下角性能面板（debug 构建默认开启），避免遮挡构筑卡片。
+      // 必须在 profiler 初始化完成后调用，否则会打断引擎初始化。
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          try {
+            if (window.cc && cc.profiler && cc.profiler._inited && typeof cc.profiler.hideStats === 'function') {
+              cc.profiler.hideStats();
+            }
+          } catch (err) {}
+        }, 6000);
+      });
+    </script>
+  </body>
+</html>

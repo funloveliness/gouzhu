@@ -1,0 +1,11 @@
+{
+  "name": "MossAutobattler",
+  "scripts": {
+    "test": "node --no-warnings --experimental-strip-types --test tests/battle-simulation.test.ts tests/battle-ai-v02.test.ts tests/battle-stability-v02.test.ts tests/battle-review-regressions.test.ts tests/v03-run.test.ts tests/v03-build-diversity.test.ts tests/v03-rule-guard.test.ts tests/v03-battle-rules.test.ts tests/v03-run-flow.test.ts tests/v03-run-map.test.ts tests/v03-economy.test.ts tests/v03-long-run.test.ts",
+    "test:t10-build": "node tests/verify-t10-build.mjs"
+  },
+  "creator": {
+    "version": "3.8.8"
+  },
+  "uuid": "d43ee288-837e-4db1-b4ca-8c5d70b0af88"
+}
